@@ -1,0 +1,370 @@
+{
+  "option": {
+    "timestep": "0.002",
+    "iterations": "150",
+    "solver": "Newton",
+    "tolerance": "1e-10",
+    "integrator": "implicit",
+    "gravity": "0 0 -9.81"
+  },
+  "joint_defaults": {
+    "waist_motor": {
+      "limited": "true",
+      "armature": "0.1631232",
+      "damping": "0.51",
+      "frictionloss": "1.21",
+      "kp": "643.9845810559118",
+      "kv": "40.99733174000468",
+      "effort": "97"
+    },
+    "closed_chain_waist_motor": {
+      "limited": "true",
+      "armature": "0.24883199999999996",
+      "damping": "1.02",
+      "frictionloss": "2.42",
+      "kp": "1287.9691621118236",
+      "kv": "81.99466348000936",
+      "effort": "194"
+    },
+    "arm_motor": {
+      "limited": "true",
+      "armature": "0.0066048",
+      "damping": "0.035",
+      "frictionloss": "0.29",
+      "kp": "104.298821037304",
+      "kv": "3.3199345853487787",
+      "effort": "45"
+    },
+    "wrist_motor": {
+      "armature": "0.0021100000000000003",
+      "damping": "0.00769",
+      "frictionloss": "0.0947",
+      "kp": "33.31978445807768",
+      "kv": "1.0606016798519142",
+      "effort": "12.5"
+    }
+  },
+  "links": {
+    "base_link": {
+      "parent": "world",
+      "contact": [
+        "1",
+        "2"
+      ]
+    },
+    "waist_yaw_link": {
+      "parent": "base_link",
+      "contact": [
+        "4",
+        "2"
+      ],
+      "axis": "0 0 1",
+      "motor": "waist_motor",
+      "range": "-2.618 2.618",
+      "velocity": "12.04277183876087",
+      "passive": {
+        "damping": "0.51",
+        "friction": "1.21"
+      }
+    },
+    "waist_roll_link": {
+      "parent": "waist_yaw_link",
+      "contact": [
+        "4",
+        "2"
+      ],
+      "axis": "1 0 0",
+      "motor": "closed_chain_waist_motor",
+      "range": "-0.211 0.211",
+      "velocity": "12.04277183876087",
+      "armature": "0.6524928",
+      "passive": {
+        "damping": "1.02",
+        "friction": "2.42"
+      }
+    },
+    "waist_pitch_link": {
+      "parent": "waist_roll_link",
+      "contact": [
+        "4",
+        "26"
+      ],
+      "axis": "0 1 0",
+      "motor": "closed_chain_waist_motor",
+      "range": "-0.211 0.211",
+      "velocity": "12.04277183876087",
+      "armature": "0.6524928",
+      "passive": {
+        "damping": "1.02",
+        "friction": "2.42"
+      }
+    },
+    "right_shoulder_pitch_link": {
+      "parent": "waist_pitch_link",
+      "contact": [
+        "8",
+        "50"
+      ],
+      "axis": "0 1 0",
+      "motor": "arm_motor",
+      "range": "-3.14 1.5708",
+      "velocity": "27.22713633111154",
+      "passive": {
+        "damping": "0.035",
+        "friction": "0.29"
+      }
+    },
+    "right_shoulder_roll_link": {
+      "parent": "right_shoulder_pitch_link",
+      "contact": [
+        "8",
+        "50"
+      ],
+      "axis": "1 0 0",
+      "motor": "arm_motor",
+      "range": "-2.2515 2.2515",
+      "velocity": "27.22713633111154",
+      "passive": {
+        "damping": "0.035",
+        "friction": "0.29"
+      }
+    },
+    "right_shoulder_yaw_link": {
+      "parent": "right_shoulder_roll_link",
+      "contact": [
+        "8",
+        "50"
+      ],
+      "axis": "0 0 1",
+      "motor": "arm_motor",
+      "range": "-2.618 2.618",
+      "velocity": "27.22713633111154",
+      "passive": {
+        "damping": "0.035",
+        "friction": "0.29"
+      }
+    },
+    "right_elbow_link": {
+      "parent": "right_shoulder_yaw_link",
+      "contact": [
+        "8",
+        "50"
+      ],
+      "axis": "0 1 0",
+      "motor": "arm_motor",
+      "range": "-1.0472 1.5708",
+      "velocity": "27.22713633111154",
+      "passive": {
+        "damping": "0.035",
+        "friction": "0.29"
+      }
+    },
+    "right_wrist_roll_link": {
+      "parent": "right_elbow_link",
+      "contact": [
+        "8",
+        "50"
+      ],
+      "axis": "1 0 0",
+      "motor": "arm_motor",
+      "range": "-2.67 2.67",
+      "velocity": "27.22713633111154",
+      "passive": {
+        "damping": "0.035",
+        "friction": "0.29"
+      }
+    },
+    "right_wrist_yaw_link": {
+      "parent": "right_wrist_roll_link",
+      "contact": [
+        "8",
+        "50"
+      ],
+      "axis": "0 0 1",
+      "motor": "wrist_motor",
+      "range": "-0.7854 0.7854",
+      "velocity": "47.12388980384689",
+      "armature": "0.0021100000000000003",
+      "passive": {
+        "damping": "0.00769",
+        "friction": "0.0947"
+      }
+    },
+    "right_wrist_pitch_link": {
+      "parent": "right_wrist_yaw_link",
+      "contact": [
+        "8",
+        "50"
+      ],
+      "axis": "0 1 0",
+      "motor": "wrist_motor",
+      "range": "-1.309 1.309",
+      "velocity": "47.12388980384689",
+      "armature": "0.0021100000000000003",
+      "passive": {
+        "damping": "0.00769",
+        "friction": "0.0947"
+      }
+    },
+    "left_shoulder_pitch_link": {
+      "parent": "waist_pitch_link",
+      "contact": [
+        "16",
+        "42"
+      ],
+      "axis": "0 1 0",
+      "motor": "arm_motor",
+      "range": "-3.14 1.5708",
+      "velocity": "27.22713633111154",
+      "passive": {
+        "damping": "0.035",
+        "friction": "0.29"
+      }
+    },
+    "left_shoulder_roll_link": {
+      "parent": "left_shoulder_pitch_link",
+      "contact": [
+        "16",
+        "42"
+      ],
+      "axis": "1 0 0",
+      "motor": "arm_motor",
+      "range": "-2.2515 2.2515",
+      "velocity": "27.22713633111154",
+      "passive": {
+        "damping": "0.035",
+        "friction": "0.29"
+      }
+    },
+    "left_shoulder_yaw_link": {
+      "parent": "left_shoulder_roll_link",
+      "contact": [
+        "16",
+        "42"
+      ],
+      "axis": "0 0 1",
+      "motor": "arm_motor",
+      "range": "-2.618 2.618",
+      "velocity": "27.22713633111154",
+      "passive": {
+        "damping": "0.035",
+        "friction": "0.29"
+      }
+    },
+    "left_elbow_link": {
+      "parent": "left_shoulder_yaw_link",
+      "contact": [
+        "16",
+        "42"
+      ],
+      "axis": "0 1 0",
+      "motor": "arm_motor",
+      "range": "-1.0472 1.5708",
+      "velocity": "27.22713633111154",
+      "passive": {
+        "damping": "0.035",
+        "friction": "0.29"
+      }
+    },
+    "left_wrist_roll_link": {
+      "parent": "left_elbow_link",
+      "contact": [
+        "16",
+        "42"
+      ],
+      "axis": "1 0 0",
+      "motor": "arm_motor",
+      "range": "-2.67 2.67",
+      "velocity": "27.22713633111154",
+      "passive": {
+        "damping": "0.035",
+        "friction": "0.29"
+      }
+    },
+    "left_wrist_yaw_link": {
+      "parent": "left_wrist_roll_link",
+      "contact": [
+        "16",
+        "42"
+      ],
+      "axis": "0 0 1",
+      "motor": "wrist_motor",
+      "range": "-0.7854 0.7854",
+      "velocity": "47.12388980384689",
+      "armature": "0.0021100000000000003",
+      "passive": {
+        "damping": "0.00769",
+        "friction": "0.0947"
+      }
+    },
+    "left_wrist_pitch_link": {
+      "parent": "left_wrist_yaw_link",
+      "contact": [
+        "16",
+        "42"
+      ],
+      "axis": "0 1 0",
+      "motor": "wrist_motor",
+      "range": "-1.309 1.309",
+      "velocity": "47.12388980384689",
+      "armature": "0.0021100000000000003",
+      "passive": {
+        "damping": "0.00769",
+        "friction": "0.0947"
+      }
+    },
+    "head_yaw_link": {
+      "parent": "waist_pitch_link",
+      "contact": [
+        "32",
+        "26"
+      ],
+      "axis": "0 0 1",
+      "motor": "arm_motor",
+      "range": "-2.618 2.618",
+      "velocity": "27.22713633111154",
+      "passive": {
+        "damping": "0.035",
+        "friction": "0.29"
+      }
+    },
+    "head_pitch_link": {
+      "parent": "head_yaw_link",
+      "contact": [
+        "32",
+        "26"
+      ],
+      "axis": "0 1 0",
+      "motor": "wrist_motor",
+      "range": "-1.57 1.57",
+      "velocity": "47.12388980384689",
+      "passive": {
+        "damping": "0.00769",
+        "friction": "0.0947"
+      }
+    }
+  },
+  "actuator_order": [
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_yaw_joint",
+    "right_wrist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_yaw_joint",
+    "left_wrist_pitch_joint",
+    "head_yaw_joint",
+    "head_pitch_joint"
+  ],
+  "robot_color": null,
+  "camera_joint_suffix": "fixed"
+}

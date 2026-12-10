@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="MetalBrew_LV1_Dual_Arm_scene">
+  <include file="MetalBrew_LV1_Dual_Arm.xml" />
+  <statistic center="0.15 0 0.23" extent="0.7" />
+  <visual>
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.6 0.6 0.6" specular="0.1 0.1 0.1" />
+    <global azimuth="320" elevation="-20" />
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture type="2d" name="groundplane" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+  </asset>
+  <worldbody>
+    <light pos="0 0 2.5" dir="0 0 -1" directional="true" />
+    <geom name="floor" type="plane" size="0 0 0.05" pos="0 0 0" material="groundplane" contype="2" conaffinity="63" priority="1" condim="3" friction="0.8 0.005 0.0001" />
+    <body name="right_hand_target" mocap="true" pos="0.3756900941348392 -0.1339835850424798 0.4024624124893976">
+      <geom type="sphere" size="0.015" contype="0" conaffinity="0" rgba="0.2 0.8 0.4 0.3" group="2" />
+      <geom type="cylinder" size="0.003" fromto="0 0 0 0.06 0 0" contype="0" conaffinity="0" rgba="1 0 0 1" />
+      <geom type="cylinder" size="0.003" fromto="0 0 0 0 0.06 0" contype="0" conaffinity="0" rgba="0 1 0 1" />
+      <geom type="cylinder" size="0.003" fromto="0 0 0 0 0 0.06" contype="0" conaffinity="0" rgba="0 0 1 1" />
+    </body>
+    <body name="left_hand_target" mocap="true" pos="0.3756900941348393 0.133983550935428 0.4024624237832213">
+      <geom type="sphere" size="0.015" contype="0" conaffinity="0" rgba="0.2 0.8 0.4 0.3" group="2" />
+      <geom type="cylinder" size="0.003" fromto="0 0 0 0.06 0 0" contype="0" conaffinity="0" rgba="1 0 0 1" />
+      <geom type="cylinder" size="0.003" fromto="0 0 0 0 0.06 0" contype="0" conaffinity="0" rgba="0 1 0 1" />
+      <geom type="cylinder" size="0.003" fromto="0 0 0 0 0 0.06" contype="0" conaffinity="0" rgba="0 0 1 1" />
+    </body>
+  </worldbody>
+</mujoco>

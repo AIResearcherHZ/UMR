@@ -1,0 +1,42 @@
+<mujoco model="Semi_MetalBrew_LV1_lift">
+  <compiler angle="radian" meshdir="meshes/" autolimits="true" />
+  <option timestep="0.002" iterations="150" solver="Newton" tolerance="1e-10" integrator="implicit" gravity="0 0 -9.81" />
+  <default>
+    <default class="lift_screw">
+      <joint damping="0.01" armature="0" frictionloss="40" />
+    </default>
+  </default>
+  <asset>
+    <material name="mast_mat" rgba="0.78 0.76 0.70 1" specular="0.5" shininess="0.45" />
+    <material name="carriage_mat" rgba="0.35 0.37 0.40 1" specular="0.3" shininess="0.3" />
+    <model name="upper" file="Semi_MetalBrew_LV1.xml" />
+  </asset>
+  <worldbody>
+    <body name="lift_mast" pos="0 0 0">
+      <geom name="mast_outer" type="box" size="0.075 0.115 0.1775" pos="0 0 0.1775" material="mast_mat" contype="0" conaffinity="0" group="0" />
+      <geom name="mast_rail_left" type="box" size="0.008 0.008 0.12" pos="0.075 0.10 0.235" material="carriage_mat" contype="0" conaffinity="0" group="0" />
+      <geom name="mast_rail_right" type="box" size="0.008 0.008 0.12" pos="0.075 -0.10 0.235" material="carriage_mat" contype="0" conaffinity="0" group="0" />
+      <body name="lift_carriage" pos="0 0 0.340">
+        <joint name="lift_joint" type="slide" axis="0 0 1" range="0 0.30" class="lift_screw" />
+        <inertial pos="0 0 -0.05" mass="1.5" diaginertia="0.0080 0.0060 0.0068" />
+        <geom name="carriage_plate" type="box" size="0.06 0.10 0.025" material="carriage_mat" contype="0" conaffinity="0" group="0" />
+        <geom name="carriage_connector" type="box" size="0.075 0.075 0.0015" pos="0 0 0.0265" material="carriage_mat" contype="0" conaffinity="0" group="0" />
+        <geom name="carriage_slider" type="box" size="0.045 0.075 0.17" pos="0 0 -0.17" material="carriage_mat" contype="0" conaffinity="0" group="0" />
+        <frame pos="0 0 0.025">
+          <attach model="upper" body="base_link" prefix="" />
+        </frame>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="lift_carriage" body2="base_link" />
+  </contact>
+  <actuator>
+    <position name="lift" joint="lift_joint" group="1" kp="229585" kv="4370.82" ctrlrange="0 0.30" forcerange="-459.17 459.17" />
+  </actuator>
+  <sensor>
+    <jointpos name="lift_pos" joint="lift_joint" />
+    <jointvel name="lift_vel" joint="lift_joint" />
+    <jointactuatorfrc name="lift_force" joint="lift_joint" />
+  </sensor>
+</mujoco>
